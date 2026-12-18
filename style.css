@@ -120,6 +120,15 @@ kbd {
   align-items: center;
 }
 
+.game-title {
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  padding-left: 6px;
+}
+
 #overlay-title {
   font-size: 28px;
   font-weight: 800;
