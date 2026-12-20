@@ -8,8 +8,12 @@
 </head>
 <body>
   <div class="wrapper">
+    <button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Tema claro">
+      <span class="track" aria-hidden="true"></span>
+      <span id="theme-label">OSCURO</span>
+    </button>
     <h1 class="game-title" aria-label="TETRIS">
-      <span style="color: #4dd0e1">T</span><span style="color: #ffd54f">E</span><span style="color: #ba68c8">T</span><span style="color: #81c784">R</span><span style="color: #e57373">I</span><span style="color: #ffb74d">S</span>
+      <span style="color: var(--t1)">T</span><span style="color: var(--t2)">E</span><span style="color: var(--t3)">T</span><span style="color: var(--t4)">R</span><span style="color: var(--t5)">I</span><span style="color: var(--t6)">S</span>
     </h1>
     <div class="game-container">
       <canvas id="board" width="300" height="600"></canvas>
