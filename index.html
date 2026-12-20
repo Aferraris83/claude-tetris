@@ -54,6 +54,19 @@
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
+        <!-- Récords del game over (solo visible desde endGame) -->
+        <div id="gameover-records" class="records hidden">
+          <p id="new-record-msg" class="new-record hidden"></p>
+          <div id="name-form" class="name-form hidden">
+            <input id="name-input" type="text" maxlength="12" placeholder="Tu nombre" autocomplete="off" spellcheck="false" aria-label="Nombre del jugador" />
+            <button id="save-record-btn" class="btn-secondary" type="button">Guardar</button>
+          </div>
+          <table class="records-table">
+            <thead><tr><th>#</th><th>Nombre</th><th>Puntos</th><th>Líneas</th><th>Combo</th></tr></thead>
+            <tbody id="gameover-records-body"></tbody>
+          </table>
+          <p id="gameover-best-stats" class="best-stats"></p>
+        </div>
         <button id="restart-btn">Reiniciar</button>
       </div>
     </div>
@@ -78,6 +91,21 @@
           <select id="pause-level"></select>
         </label>
         <p class="pause-hint">Se aplica en la próxima partida</p>
+      </div>
+    </div>
+
+    <!-- Pantalla de inicio con la tabla de récords -->
+    <div id="start-screen" class="overlay">
+      <div class="overlay-box records">
+        <p class="records-title">RÉCORDS</p>
+        <table class="records-table">
+          <thead><tr><th>#</th><th>Nombre</th><th>Puntos</th><th>Líneas</th><th>Combo</th></tr></thead>
+          <tbody id="start-records-body"></tbody>
+        </table>
+        <p id="start-best-stats" class="best-stats"></p>
+        <button id="play-btn" class="btn-primary" type="button">Jugar</button>
+        <p class="start-hint">o pulsa <kbd>Enter</kbd></p>
+        <button id="clear-records-btn" class="btn-link" type="button">Borrar récords</button>
       </div>
     </div>
   </div>
