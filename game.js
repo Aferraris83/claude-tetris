@@ -1,4 +1,4 @@
-'use strict';
+"use strict";
 
 const COLS = 10;
 const ROWS = 20;
@@ -6,62 +6,109 @@ const BLOCK = 30;
 
 const COLORS = [
   null,
-  '#4dd0e1', // I - cyan
-  '#ffd54f', // O - yellow
-  '#ba68c8', // T - purple
-  '#81c784', // S - green
-  '#e57373', // Z - red
-  '#82b1ff', // J - azul pálido
-  '#ffb74d', // L - orange
+  "#4dd0e1", // I - cyan
+  "#ffd54f", // O - yellow
+  "#ba68c8", // T - purple
+  "#81c784", // S - green
+  "#e57373", // Z - red
+  "#82b1ff", // J - azul pálido
+  "#ffb74d", // L - orange
 ];
 
 // Paleta con más contraste para el tema claro (mismo orden de índices).
 const COLORS_LIGHT = [
   null,
-  '#00acc1', // I
-  '#f9a825', // O
-  '#8e24aa', // T
-  '#43a047', // S
-  '#e53935', // Z
-  '#1e66f5', // J
-  '#fb8c00', // L
+  "#00acc1", // I
+  "#f9a825", // O
+  "#8e24aa", // T
+  "#43a047", // S
+  "#e53935", // Z
+  "#1e66f5", // J
+  "#fb8c00", // L
 ];
 
-const THEME_KEY = 'tetris-theme';
+const THEME_KEY = "tetris-theme";
 const THEMES = {
-  dark:  { colors: COLORS,       grid: '#22222e', highlight: 'rgba(255,255,255,0.12)' },
-  light: { colors: COLORS_LIGHT, grid: '#e1e3ec', highlight: 'rgba(255,255,255,0.35)' },
+  dark: {
+    colors: COLORS,
+    grid: "#22222e",
+    highlight: "rgba(255,255,255,0.12)",
+  },
+  light: {
+    colors: COLORS_LIGHT,
+    grid: "#e1e3ec",
+    highlight: "rgba(255,255,255,0.35)",
+  },
 };
-let theme = 'dark';
+let theme = "dark";
 
 const PIECES = [
   null,
-  [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]], // I
-  [[2,2],[2,2]],                               // O
-  [[0,3,0],[3,3,3],[0,0,0]],                  // T
-  [[0,4,4],[4,4,0],[0,0,0]],                  // S
-  [[5,5,0],[0,5,5],[0,0,0]],                  // Z
-  [[6,0,0],[6,6,6],[0,0,0]],                  // J
-  [[0,0,7],[7,7,7],[0,0,0]],                  // L
+  [
+    [0, 0, 0, 0],
+    [1, 1, 1, 1],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+  ], // I
+  [
+    [2, 2],
+    [2, 2],
+  ], // O
+  [
+    [0, 3, 0],
+    [3, 3, 3],
+    [0, 0, 0],
+  ], // T
+  [
+    [0, 4, 4],
+    [4, 4, 0],
+    [0, 0, 0],
+  ], // S
+  [
+    [5, 5, 0],
+    [0, 5, 5],
+    [0, 0, 0],
+  ], // Z
+  [
+    [6, 0, 0],
+    [6, 6, 6],
+    [0, 0, 0],
+  ], // J
+  [
+    [0, 0, 7],
+    [7, 7, 7],
+    [0, 0, 0],
+  ], // L
 ];
 
 const LINE_SCORES = [0, 100, 300, 500, 800];
 
-const canvas = document.getElementById('board');
-const ctx = canvas.getContext('2d');
-const nextCanvas = document.getElementById('next-canvas');
-const nextCtx = nextCanvas.getContext('2d');
-const scoreEl = document.getElementById('score');
-const linesEl = document.getElementById('lines');
-const levelEl = document.getElementById('level');
-const overlay = document.getElementById('overlay');
-const overlayTitle = document.getElementById('overlay-title');
-const overlayScore = document.getElementById('overlay-score');
-const restartBtn = document.getElementById('restart-btn');
-const themeBtn = document.getElementById('theme-toggle');
-const themeLabel = document.getElementById('theme-label');
+const canvas = document.getElementById("board");
+const ctx = canvas.getContext("2d");
+const nextCanvas = document.getElementById("next-canvas");
+const nextCtx = nextCanvas.getContext("2d");
+const scoreEl = document.getElementById("score");
+const linesEl = document.getElementById("lines");
+const levelEl = document.getElementById("level");
+const overlay = document.getElementById("overlay");
+const overlayTitle = document.getElementById("overlay-title");
+const overlayScore = document.getElementById("overlay-score");
+const restartBtn = document.getElementById("restart-btn");
+const themeBtn = document.getElementById("theme-toggle");
+const themeLabel = document.getElementById("theme-label");
 
-let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId;
+let board,
+  current,
+  next,
+  score,
+  lines,
+  level,
+  paused,
+  gameOver,
+  lastTime,
+  dropAccum,
+  dropInterval,
+  animId;
 
 function createBoard() {
   return Array.from({ length: ROWS }, () => new Array(COLS).fill(0));
@@ -69,8 +116,13 @@ function createBoard() {
 
 function randomPiece() {
   const type = Math.floor(Math.random() * 7) + 1;
-  const shape = PIECES[type].map(row => [...row]);
-  return { type, shape, x: Math.floor(COLS / 2) - Math.floor(shape[0].length / 2), y: 0 };
+  const shape = PIECES[type].map((row) => [...row]);
+  return {
+    type,
+    shape,
+    x: Math.floor(COLS / 2) - Math.floor(shape[0].length / 2),
+    y: 0,
+  };
 }
 
 function collide(shape, ox, oy) {
@@ -87,11 +139,11 @@ function collide(shape, ox, oy) {
 }
 
 function rotateCW(shape) {
-  const rows = shape.length, cols = shape[0].length;
+  const rows = shape.length,
+    cols = shape[0].length;
   const result = Array.from({ length: cols }, () => new Array(rows).fill(0));
   for (let r = 0; r < rows; r++)
-    for (let c = 0; c < cols; c++)
-      result[c][rows - 1 - r] = shape[r][c];
+    for (let c = 0; c < cols; c++) result[c][rows - 1 - r] = shape[r][c];
   return result;
 }
 
@@ -117,7 +169,7 @@ function merge() {
 function clearLines() {
   let cleared = 0;
   for (let r = ROWS - 1; r >= 0; r--) {
-    if (board[r].every(v => v !== 0)) {
+    if (board[r].every((v) => v !== 0)) {
       board.splice(r, 1);
       board.unshift(new Array(COLS).fill(0));
       cleared++;
@@ -212,8 +264,7 @@ function draw() {
 
   // board
   for (let r = 0; r < ROWS; r++)
-    for (let c = 0; c < COLS; c++)
-      drawBlock(ctx, c, r, board[r][c], BLOCK);
+    for (let c = 0; c < COLS; c++) drawBlock(ctx, c, r, board[r][c], BLOCK);
 
   // ghost
   const gy = ghostY();
@@ -242,9 +293,9 @@ function drawNext() {
 function endGame() {
   gameOver = true;
   cancelAnimationFrame(animId);
-  overlayTitle.textContent = 'GAME OVER';
+  overlayTitle.textContent = "GAME OVER";
   overlayScore.textContent = `Puntuación: ${score.toLocaleString()}`;
-  overlay.classList.remove('hidden');
+  overlay.classList.remove("hidden");
 }
 
 function togglePause() {
@@ -255,13 +306,14 @@ function togglePause() {
     loop(lastTime);
   } else {
     cancelAnimationFrame(animId);
-    overlayTitle.textContent = 'PAUSA';
-    overlayScore.textContent = '';
-    overlay.classList.remove('hidden');
+    overlayTitle.textContent = "PAUSA";
+    overlayScore.textContent = "";
+    overlay.classList.remove("hidden");
   }
 }
 
 function loop(ts) {
+  if (gameOver || paused) return;
   const dt = ts - lastTime;
   lastTime = ts;
   dropAccum += dt;
@@ -271,6 +323,11 @@ function loop(ts) {
       current.y++;
     } else {
       lockPiece();
+      // endGame() ya canceló el frame; no reprogramar el bucle.
+      if (gameOver) {
+        draw();
+        return;
+      }
     }
   }
   draw();
@@ -280,21 +337,25 @@ function loop(ts) {
 function loadTheme() {
   try {
     const saved = localStorage.getItem(THEME_KEY);
-    return saved === 'light' ? 'light' : 'dark';
+    return saved === "light" ? "light" : "dark";
   } catch (e) {
-    return 'dark';
+    return "dark";
   }
 }
 
 function applyTheme(name, persist) {
-  theme = name === 'light' ? 'light' : 'dark';
+  theme = name === "light" ? "light" : "dark";
   document.documentElement.dataset.theme = theme;
-  const isLight = theme === 'light';
-  themeBtn.setAttribute('aria-checked', String(isLight));
-  themeBtn.setAttribute('aria-label', 'Tema claro');
-  themeLabel.textContent = isLight ? 'CLARO' : 'OSCURO';
+  const isLight = theme === "light";
+  themeBtn.setAttribute("aria-checked", String(isLight));
+  themeBtn.setAttribute("aria-label", "Tema claro");
+  themeLabel.textContent = isLight ? "CLARO" : "OSCURO";
   if (persist) {
-    try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* sin almacenamiento */ }
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (e) {
+      /* sin almacenamiento */
+    }
   }
   // Con el bucle detenido (pausa/game over) el canvas no se redibuja solo.
   if (current && next) {
@@ -316,29 +377,32 @@ function init() {
   next = randomPiece();
   spawn();
   updateHUD();
-  overlay.classList.add('hidden');
+  overlay.classList.add("hidden");
   cancelAnimationFrame(animId);
   animId = requestAnimationFrame(loop);
 }
 
-document.addEventListener('keydown', e => {
-  if (e.code === 'KeyP') { togglePause(); return; }
+document.addEventListener("keydown", (e) => {
+  if (e.code === "KeyP") {
+    togglePause();
+    return;
+  }
   if (paused || gameOver) return;
   switch (e.code) {
-    case 'ArrowLeft':
+    case "ArrowLeft":
       if (!collide(current.shape, current.x - 1, current.y)) current.x--;
       break;
-    case 'ArrowRight':
+    case "ArrowRight":
       if (!collide(current.shape, current.x + 1, current.y)) current.x++;
       break;
-    case 'ArrowDown':
+    case "ArrowDown":
       softDrop();
       break;
-    case 'ArrowUp':
-    case 'KeyX':
+    case "ArrowUp":
+    case "KeyX":
       tryRotate();
       break;
-    case 'Space':
+    case "Space":
       e.preventDefault();
       hardDrop();
       break;
@@ -346,10 +410,10 @@ document.addEventListener('keydown', e => {
   updateHUD();
 });
 
-restartBtn.addEventListener('click', init);
+restartBtn.addEventListener("click", init);
 
-themeBtn.addEventListener('click', () => {
-  applyTheme(theme === 'light' ? 'dark' : 'light', true);
+themeBtn.addEventListener("click", () => {
+  applyTheme(theme === "light" ? "dark" : "light", true);
   themeBtn.blur(); // evita que Espacio (caída) active el interruptor
 });
 
